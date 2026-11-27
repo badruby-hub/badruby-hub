@@ -24,7 +24,8 @@ PROFILE = {
         "I build web products end to end: interface, API,",
         "database, Telegram integrations and deployment.",
     ],
-    "link": "portfolio  ↗",
+    "link": "portfolio",
+    "now": ["Telegram Mini Apps", "AI agent pipelines", "full-stack products"],
 }
 
 REPOS = ["GROZTEX-BUSINESS", "GROZTEX-MINI-APP", "web-conditioners"]
@@ -58,12 +59,22 @@ SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-se
 SERIF = "Georgia, 'Times New Roman', serif"
 MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 
-# Only a soft pulse on the accent dot. No entrance animations: they leave the card
-# blank in thumbnails and in viewers that freeze SVG animation on the first frame.
+# Motion rule: every animated element is fully visible in its base style, so a viewer
+# that freezes SVG animation (or a thumbnail) still shows the finished card.
 BASE_CSS = """
   @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  @keyframes scan { 0% { fill: #eef1f4; } 3% { fill: #f5a524; } 9% { fill: #eef1f4; } 100% { fill: #eef1f4; } }
+  @keyframes nudge { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(3px, -3px); } }
+  @keyframes rotate { 0% { opacity: 0; } 4%, 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
   .pulse { animation: pulse 2.4s ease-in-out infinite; }
-  @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+  .blink { animation: blink 1.1s step-end infinite; }
+  .scan { animation: scan 7s linear infinite; }
+  .nudge { animation: nudge 1.8s ease-in-out infinite; transform-box: fill-box; }
+  .rot { animation: rotate 9s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    .pulse, .blink, .scan, .nudge, .rot { animation: none; }
+  }
 """
 
 
@@ -108,7 +119,8 @@ def render_hero():
     p = PROFILE
     parts = [
         f'<g><rect class="pulse" x="64" y="62" width="10" height="10" rx="2" fill="{ACCENT}"/>'
-        f'<text x="86" y="72" font-family="{MONO}" font-size="15" letter-spacing="2.5" fill="{MUTED}">{escape(p["tag"])}</text></g>',
+        f'<text x="86" y="72" font-family="{MONO}" font-size="15" letter-spacing="2.5" fill="{MUTED}">{escape(p["tag"])}'
+        f'<tspan class="blink" fill="{ACCENT}"> _</tspan></text></g>',
         f'<text x="60" y="176" font-family="{SERIF}" font-size="92" fill="{INK}">{escape(p["first"])}</text>',
         f'<text x="60" y="268" font-family="{SERIF}" font-size="92" font-style="italic" fill="{ACCENT}">{escape(p["last"])}</text>',
     ]
@@ -119,7 +131,15 @@ def render_hero():
         )
     parts.append(
         f'<text x="64" y="410" font-family="{MONO}" font-size="16" fill="{ACCENT}">{escape(p["link"])}</text>'
+        f'<text class="nudge" x="162" y="410" font-family="{MONO}" font-size="16" fill="{ACCENT}">↗</text>'
     )
+    # Rotating "shipping" line: item 0 is visible in the base style, the others fade in turn.
+    for i, item in enumerate(p["now"]):
+        delay = -0.5 + i * 3
+        parts.append(
+            f'<text class="rot" style="animation-delay:{delay}s" opacity="{1 if i == 0 else 0}" x="204" y="410" '
+            f'font-family="{MONO}" font-size="15" fill="{MUTED}">// shipping: <tspan fill="{INK}">{escape(item)}</tspan></text>'
+        )
     # ASCII portrait on the right, anchored to the bottom edge of the card.
     # data/portrait.txt is made once from a photo (person cut out with Apple Vision,
     # histogram-equalized inside the silhouette); it does not change in CI.
@@ -136,9 +156,10 @@ def render_hero():
             continue
         body = line.strip()
         x = px + lead * cw
+        # Staggered delay sends an amber scan line down the portrait every 7 s.
         parts.append(
-            f'<text x="{x:.2f}" y="{py + i * lh:.2f}" textLength="{len(body) * cw:.2f}" '
-            f'lengthAdjust="spacingAndGlyphs">{escape(body)}</text>'
+            f'<text class="scan" style="animation-delay:{i * 0.03:.2f}s" x="{x:.2f}" y="{py + i * lh:.2f}" '
+            f'textLength="{len(body) * cw:.2f}" lengthAdjust="spacingAndGlyphs">{escape(body)}</text>'
         )
     parts.append("</g>")
     return card(1000, 470, "\n".join(parts))

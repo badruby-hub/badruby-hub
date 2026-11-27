@@ -1,5 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="86" viewBox="0 0 1000 86"><style>
   @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  @keyframes scan { 0% { fill: #eef1f4; } 3% { fill: #f5a524; } 9% { fill: #eef1f4; } 100% { fill: #eef1f4; } }
+  @keyframes nudge { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(3px, -3px); } }
+  @keyframes rotate { 0% { opacity: 0; } 4%, 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
   .pulse { animation: pulse 2.4s ease-in-out infinite; }
-  @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+  .blink { animation: blink 1.1s step-end infinite; }
+  .scan { animation: scan 7s linear infinite; }
+  .nudge { animation: nudge 1.8s ease-in-out infinite; transform-box: fill-box; }
+  .rot { animation: rotate 9s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    .pulse, .blink, .scan, .nudge, .rot { animation: none; }
+  }
 </style><text x="8" y="62" font-family="Georgia, 'Times New Roman', serif" font-size="44" fill="#1f2328">What I'm <tspan font-style="italic" fill="#f5a524">building</tspan></text></svg>
