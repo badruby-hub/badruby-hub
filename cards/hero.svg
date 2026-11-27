@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470" role="img">
+<style>
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  .pulse { animation: pulse 2.4s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+</style>
+<rect x="8" y="8" width="984" height="454" rx="22" fill="#12161c" stroke="#222a33"/>
+<g><rect class="pulse" x="64" y="62" width="10" height="10" rx="2" fill="#f5a524"/><text x="86" y="72" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" letter-spacing="2.5" fill="#8b96a3">FULL-STACK DEVELOPER · OPEN TO REMOTE</text></g>
+<text x="60" y="176" font-family="Georgia, 'Times New Roman', serif" font-size="92" fill="#eef1f4">Nazim</text>
+<text x="60" y="268" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-style="italic" fill="#f5a524">Fataliev</text>
+<text x="64" y="326" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#eef1f4" opacity=".82">I build web products end to end: interface, API,</text>
+<text x="64" y="356" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#eef1f4" opacity=".82">database, Telegram integrations and deployment.</text>
+<text x="64" y="410" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#f5a524">portfolio  ↗</text>
+<g><rect x="566" y="78" width="374" height="312" rx="14" fill="#0b0e12" stroke="#222a33"/>
+<circle cx="588" cy="100" r="5" fill="#ff5f57" opacity=".85"/>
+<circle cx="606" cy="100" r="5" fill="#febc2e" opacity=".85"/>
+<circle cx="624" cy="100" r="5" fill="#28c840" opacity=".85"/>
+<text x="920" y="105" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8b96a3">nazim.ts</text>
+<text x="588" y="150" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5"><tspan fill="#ff7b72">const </tspan><tspan fill="#f5a524">stack </tspan><tspan fill="#eef1f4" opacity=".85">= {</tspan></text>
+<text x="606" y="184" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5"><tspan fill="#79c0ff">front: </tspan><tspan fill="#eef1f4" opacity=".85">[React, Next.js, TS],</tspan></text>
+<text x="606" y="218" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5"><tspan fill="#79c0ff">back: </tspan><tspan fill="#eef1f4" opacity=".85">[Node.js, PostgreSQL, Prisma],</tspan></text>
+<text x="606" y="252" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5"><tspan fill="#79c0ff">tg: </tspan><tspan fill="#eef1f4" opacity=".85">[Bot API, Mini Apps],</tspan></text>
+<text x="606" y="286" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5"><tspan fill="#79c0ff">ops: </tspan><tspan fill="#eef1f4" opacity=".85">[VPS, Nginx, PM2],</tspan></text>
+<text x="606" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5"><tspan fill="#79c0ff">ai: </tspan><tspan fill="#eef1f4" opacity=".85">[Claude Code, agents]</tspan></text>
+<text x="588" y="354" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5"><tspan fill="#eef1f4" opacity=".85">};</tspan></text>
+</g>
+</svg>

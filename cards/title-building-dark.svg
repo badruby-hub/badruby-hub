@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="86" viewBox="0 0 1000 86"><style>
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  .pulse { animation: pulse 2.4s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+</style><text x="8" y="62" font-family="Georgia, 'Times New Roman', serif" font-size="44" fill="#eef1f4">What I'm <tspan font-style="italic" fill="#f5a524">building</tspan></text></svg>
