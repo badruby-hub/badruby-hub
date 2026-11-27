@@ -25,15 +25,6 @@ PROFILE = {
         "database, Telegram integrations and deployment.",
     ],
     "link": "portfolio  ↗",
-    "code": [
-        ("const", "stack", "= {"),
-        ("", "front:", "[React, Next.js, TS],"),
-        ("", "back:", "[Node.js, PostgreSQL, Prisma],"),
-        ("", "tg:", "[Bot API, Mini Apps],"),
-        ("", "ops:", "[VPS, Nginx, PM2],"),
-        ("", "ai:", "[Claude Code, agents]"),
-        ("", "", "};"),
-    ],
 }
 
 REPOS = ["GROZTEX-BUSINESS", "GROZTEX-MINI-APP", "web-conditioners"]
@@ -129,24 +120,26 @@ def render_hero():
     parts.append(
         f'<text x="64" y="410" font-family="{MONO}" font-size="16" fill="{ACCENT}">{escape(p["link"])}</text>'
     )
-    # Code panel on the right.
-    px, py, pw, ph = 566, 78, 374, 312
-    parts.append(f'<g><rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="14" fill="#0b0e12" stroke="{BORDER}"/>')
-    for i, c in enumerate(["#ff5f57", "#febc2e", "#28c840"]):
-        parts.append(f'<circle cx="{px + 22 + i * 18}" cy="{py + 22}" r="5" fill="{c}" opacity=".85"/>')
-    parts.append(f'<text x="{px + pw - 20}" y="{py + 27}" text-anchor="end" font-family="{MONO}" font-size="12" fill="{MUTED}">nazim.ts</text>')
-    for i, (kw, key, val) in enumerate(p["code"]):
-        y = py + 72 + i * 34
-        x = px + 22
-        spans = []
-        if kw:
-            spans.append(f'<tspan fill="#ff7b72">{escape(kw)} </tspan>')
-        else:
-            x += 18 if key else 0
-        if key:
-            spans.append(f'<tspan fill="{ACCENT if kw else "#79c0ff"}">{escape(key)} </tspan>')
-        spans.append(f'<tspan fill="{INK}" opacity=".85">{escape(val)}</tspan>')
-        parts.append(f'<text x="{x}" y="{y}" font-family="{MONO}" font-size="14.5">{"".join(spans)}</text>')
+    # ASCII portrait on the right, anchored to the bottom edge of the card.
+    # data/portrait.txt is made once from a photo (person cut out with Apple Vision,
+    # histogram-equalized inside the silhouette); it does not change in CI.
+    lines = (ROOT / "data" / "portrait.txt").read_text().rstrip("\n").split("\n")
+    while lines and not lines[0].strip():
+        lines.pop(0)
+    cw, lh, fs = 3.0, 4.2, 5.0  # char width, line height, font size
+    px, bottom = 572, 458
+    py = bottom - (len(lines) - 1) * lh
+    parts.append(f'<g font-family="{MONO}" font-size="{fs}" fill="{INK}" opacity=".88" xml:space="preserve">')
+    for i, line in enumerate(lines):
+        lead = len(line) - len(line.lstrip())
+        if not line.strip():
+            continue
+        body = line.strip()
+        x = px + lead * cw
+        parts.append(
+            f'<text x="{x:.2f}" y="{py + i * lh:.2f}" textLength="{len(body) * cw:.2f}" '
+            f'lengthAdjust="spacingAndGlyphs">{escape(body)}</text>'
+        )
     parts.append("</g>")
     return card(1000, 470, "\n".join(parts))
 
