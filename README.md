@@ -12,14 +12,14 @@
 const nazim = {
   name: "Nazim Fataliev",
   role: "Frontend / Full-Stack Developer",
-  experience: "5+ years commercial",
+  experience: "commercial since 2025 (GROZTEX, MODUHAUS)",
   location: "Yerevan, Armenia 🇦🇲",
 
   stack: {
     frontend: ["React", "Next.js", "TypeScript", "Redux Toolkit", "Vite"],
     backend: ["Node.js", "Next.js API routes", "PostgreSQL", "Prisma", "REST API"],
     integrations: ["Telegram Bot API", "Telegram Mini Apps"],
-    devops: ["VPS", "Nginx", "PM2", "Vercel"]
+    devops: ["VPS", "Nginx", "PM2", "Docker", "Vercel"]
   },
 
   aiWorkflow: [
@@ -35,7 +35,7 @@ const nazim = {
 ## ⚡ Tech stack
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=html,css,js,ts,react,nextjs,redux,nodejs,postgres,prisma,vite,nginx,git,vercel&perline=7" alt="HTML, CSS, JavaScript, TypeScript, React, Next.js, Redux, Node.js, PostgreSQL, Prisma, Vite, Nginx, Git, Vercel" />
+  <img src="https://skillicons.dev/icons?i=html,css,js,ts,react,nextjs,redux,nodejs,postgres,prisma,vite,nginx,docker,git,vercel&perline=8" alt="HTML, CSS, JavaScript, TypeScript, React, Next.js, Redux, Node.js, PostgreSQL, Prisma, Vite, Nginx, Docker, Git, Vercel" />
 </p>
 
 <div align="center">
