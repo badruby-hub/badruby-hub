@@ -399,8 +399,9 @@
 <rect x="954.4" y="203.6" width="14" height="14" rx="3" fill="#4d3b12"><title>1 contributions on 2026-12-02</title></rect>
 <rect x="954.4" y="220.8" width="14" height="14" rx="3" fill="#4d3b12"><title>5 contributions on 2026-12-03</title></rect>
 <rect x="954.4" y="238.0" width="14" height="14" rx="3" fill="#1d242c"><title>0 contributions on 2026-12-04</title></rect>
+<rect x="954.4" y="255.2" width="14" height="14" rx="3" fill="#1d242c"><title>0 contributions on 2026-12-05</title></rect>
 <text x="60" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14"><tspan fill="#f5a524" font-weight="700">131</tspan><tspan fill="#8b96a3"> contributions in the last year</tspan></text>
-<text x="373" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14"><tspan fill="#f5a524" font-weight="700">5</tspan><tspan fill="#8b96a3"> day current streak</tspan></text>
+<text x="373" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14"><tspan fill="#f5a524" font-weight="700">0</tspan><tspan fill="#8b96a3"> day current streak</tspan></text>
 <text x="566" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14"><tspan fill="#f5a524" font-weight="700">5</tspan><tspan fill="#8b96a3"> day longest streak</tspan></text>
 <text x="759" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14"><tspan fill="#f5a524" font-weight="700">24</tspan><tspan fill="#8b96a3"> busiest day · Nov 24</tspan></text>
 <text x="831" y="122" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#8b96a3">less</text>
